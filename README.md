@@ -16,7 +16,7 @@ were shipping this, the rule would go first and the model would have to earn its
 two counterparties change behaviour part-way through, the model's lead grows to about 3 points,
 still not clearly above zero ([Under drift](#under-drift)).
 
-![Share of real-break exposure cleared after k items, by ranking strategy](results/figures/value_cleared_by_k.png)
+![Share of real-break exposure cleared after k items, by ranking strategy](results/demo/figures/value_cleared_by_k.png)
 
 ## The problem
 
@@ -73,7 +73,7 @@ item; a person decides. The one-page brief is in [docs/product_brief.md](docs/pr
 Held-out days run from 2026-04-27 to 2026-06-19: 40 days, 1,876 exceptions, 35% needing action.
 The model was trained on exceptions raised up to 2026-04-21, leaving a three-day gap so no
 training label comes from an outcome that was still unknown on the first test day. Intervals
-are 95% bootstrap over days. Source: [results/metrics.json](results/metrics.json), generator
+are 95% bootstrap over days. Source: [results/demo/metrics.json](results/demo/metrics.json), generator
 seed 7.
 
 | Queue order | Real breaks in first 10 | At-risk value cleared in first 10 | Items to clear 90% of value |
@@ -90,7 +90,7 @@ largest exposure (CI +6.0 to +17.5), +21.6 over desk rules (CI +14.4 to +28.9), 
 the counterparty-history rule (CI −5.7 to +2.9). That last difference is not distinguishable from
 zero.
 
-**Five datasets** ([results/robustness_by_seed.csv](results/robustness_by_seed.csv)). These use
+**Five datasets** ([results/demo/robustness_by_seed.csv](results/demo/robustness_by_seed.csv)). These use
 different random seeds with the same configuration and incident schedule. Value cleared in the
 first 10 ranges from 68–73% for the model, 64–74% for the counterparty rule, 48–52% for desk
 rules and 35–61% for largest exposure. The model minus the rule comes to −1.1, −1.5, +6.5, +0.7
@@ -102,7 +102,7 @@ Ordering by expected exposure clears far more money, at the cost of spending som
 large "missing" items that turn out to be late postings. Which to ship depends on what the desk
 is measured on.
 
-![Hit rate against value cleared for each ordering](results/figures/hit_rate_vs_value.png)
+![Hit rate against value cleared for each ordering](results/demo/figures/hit_rate_vs_value.png)
 
 **Matching** (all 120 days). 59,464 pairs were made, none joining the wrong trades, and 99.96% of
 two-sided trades were paired. All 1,847 real breaks are flagged, 98.6% with the right type. The
@@ -117,9 +117,9 @@ counterparty feeds and one stale GBP price file), with no false alerts on this d
 the five datasets there are 0 to 5 false alerts per 100 monitored days, 9 in total. About half
 fall at month end, when slow-posting counterparties bunch up.
 
-![New exceptions per day by type, with incident alerts](results/figures/daily_exceptions.png)
+![New exceptions per day by type, with incident alerts](results/demo/figures/daily_exceptions.png)
 
-A typical day's queue with its reasons is in [results/sample_queue.md](results/sample_queue.md).
+A typical day's queue with its reasons is in [results/demo/sample_queue.md](results/demo/sample_queue.md).
 It shows the day whose model result is closest to the median.
 
 ## Under drift
@@ -274,7 +274,7 @@ no proprietary data or code.
 | `src/recon/explain.py` | Reasons and the language-model check |
 | `src/recon/evaluate.py` | Evaluation against ground truth |
 | `src/recon/drift.py` | Drift test: model against rules when counterparties change |
-| `results/` | Metrics, figures and a sample queue produced by `recon demo` |
+| `results/demo/` | Metrics, figures and a sample queue produced by `recon demo` |
 | `results/drift/` | Drift test outputs produced by `recon drift` |
 | `docs/product_brief.md` | One-page product brief |
 | `tests/` | Matcher scenarios, leakage checks, explanation checks, end-to-end run |
