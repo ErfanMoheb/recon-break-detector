@@ -110,7 +110,7 @@ def main(argv: list[str] | None = None) -> None:
 
     e = sub.add_parser("evaluate", help="reconcile, triage and evaluate a dataset")
     e.add_argument("--data", default="data")
-    e.add_argument("--out", default="results")
+    e.add_argument("--out", default="results/demo")
     e.add_argument("--train-days", type=int, default=TRAIN_DAYS)
     e.add_argument("--capacity", type=int, default=CAPACITY)
 
@@ -121,7 +121,7 @@ def main(argv: list[str] | None = None) -> None:
     q.add_argument("--llm", action="store_true", help="reword reasons with the Anthropic API")
 
     d = sub.add_parser("demo", help="generate, evaluate and check robustness in one go")
-    d.add_argument("--out", default="results")
+    d.add_argument("--out", default="results/demo")
     d.add_argument("--data", default="data")
     d.add_argument("--skip-robustness", action="store_true")
 
